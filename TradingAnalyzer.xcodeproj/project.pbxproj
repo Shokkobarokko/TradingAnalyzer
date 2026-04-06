@@ -12,6 +12,7 @@
 		FC5C35562F83F7BE001677E4 /* TradingAnalyzerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C35522F83F7BE001677E4 /* TradingAnalyzerApp.swift */; };
 		FC5C355B2F83FAC4001677E4 /* Candle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C355A2F83FAC4001677E4 /* Candle.swift */; };
 		FC5C355D2F83FE71001677E4 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C355C2F83FE71001677E4 /* DataManager.swift */; };
+		FC5C355F2F84099C001677E4 /* IndicatorCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C355E2F84099C001677E4 /* IndicatorCalculator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -21,6 +22,7 @@
 		FC5C35522F83F7BE001677E4 /* TradingAnalyzerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingAnalyzerApp.swift; sourceTree = "<group>"; };
 		FC5C355A2F83FAC4001677E4 /* Candle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Candle.swift; sourceTree = "<group>"; };
 		FC5C355C2F83FE71001677E4 /* DataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManager.swift; sourceTree = "<group>"; };
+		FC5C355E2F84099C001677E4 /* IndicatorCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorCalculator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +76,7 @@
 			isa = PBXGroup;
 			children = (
 				FC5C355C2F83FE71001677E4 /* DataManager.swift */,
+				FC5C355E2F84099C001677E4 /* IndicatorCalculator.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -160,6 +163,7 @@
 			files = (
 				FC5C355B2F83FAC4001677E4 /* Candle.swift in Sources */,
 				FC5C355D2F83FE71001677E4 /* DataManager.swift in Sources */,
+				FC5C355F2F84099C001677E4 /* IndicatorCalculator.swift in Sources */,
 				FC5C35552F83F7BE001677E4 /* ContentView.swift in Sources */,
 				FC5C35562F83F7BE001677E4 /* TradingAnalyzerApp.swift in Sources */,
 			);
