@@ -10,6 +10,7 @@
 		FC5C35542F83F7BE001677E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FC5C35502F83F7BE001677E4 /* Assets.xcassets */; };
 		FC5C35552F83F7BE001677E4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C35512F83F7BE001677E4 /* ContentView.swift */; };
 		FC5C35562F83F7BE001677E4 /* TradingAnalyzerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C35522F83F7BE001677E4 /* TradingAnalyzerApp.swift */; };
+		FC5C355B2F83FAC4001677E4 /* Candle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C355A2F83FAC4001677E4 /* Candle.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -17,6 +18,7 @@
 		FC5C35502F83F7BE001677E4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FC5C35512F83F7BE001677E4 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		FC5C35522F83F7BE001677E4 /* TradingAnalyzerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TradingAnalyzerApp.swift; sourceTree = "<group>"; };
+		FC5C355A2F83FAC4001677E4 /* Candle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Candle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,6 +63,7 @@
 		FC5C35572F83F7C0001677E4 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				FC5C355A2F83FAC4001677E4 /* Candle.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -152,6 +155,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FC5C355B2F83FAC4001677E4 /* Candle.swift in Sources */,
 				FC5C35552F83F7BE001677E4 /* ContentView.swift in Sources */,
 				FC5C35562F83F7BE001677E4 /* TradingAnalyzerApp.swift in Sources */,
 			);
