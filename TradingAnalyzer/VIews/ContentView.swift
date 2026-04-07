@@ -6,19 +6,20 @@
 //
 
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct ContentView: View {
     //MARK: - Properties
     @State private var candles: [Candle] = []
     @State private var smaValue: Double? = nil
+    @State private var isFileImporterShowing = false
     
     //MARK: - Body
     var body: some View {
         VStack(spacing: 20) {
             HStack(spacing: 20) {
                 Button("Выбрать CSV") {
-                    //TODO: Реализую позже
-                    print("Выбрать CSV - Заглушка")
+                    isFileImporterShowing = true
                 }
                 
                 Button("Проверить анализ") {
@@ -43,19 +44,51 @@ struct ContentView: View {
                 Text("Недостаточно данных (нужно минимум 14 свечей").foregroundStyle(.secondary)
             }
         }
-        .padding().frame(width: 800, height: 600).onAppear {
+        .padding()
+        .frame(width: 800, height: 600)
+        .fileImporter(isPresented: $isFileImporterShowing,
+                      allowedContentTypes: [UTType(filenameExtension: "csv") ?? .text],
+                      allowsMultipleSelection: false
+        ){ result in
+            switch result {
+            case .success(let urls):
+                guard let url = urls.first else { return }
+                // Получаем доступ к файлу
+                let gotAccess = url.startAccessingSecurityScopedResource()
+                defer {
+                    if gotAccess {
+                        url.stopAccessingSecurityScopedResource()
+                    }
+                }
+                // Загружаем данные
+                let dataManager = DataManager()
+                let loadedCandles = dataManager.loadFromCSV(url: url)
+                DispatchQueue.main.async {
+                                    candles = loadedCandles
+                                    updateSMA()
+                                }
+                
+            case .failure(let error):
+                print("Ошибка выбора файла: \(error.localizedDescription)")
+            }
+        }
+        .onAppear {
             loadTestData()
         }
     }
-    
+
     //MARK: Private Methods
     private func loadTestData() {
         let dataManager = DataManager()
         let testCandles = dataManager.generateTestCandles(count: 30)
+        candles = testCandles
+        updateSMA()
+        print("Загружено тестовых свече: \(candles.count), SMA: \(smaValue ?? 0)")
+    }
+    
+    private func updateSMA() {
         let calculator = IndicatorCalculator()
         smaValue = calculator.sma14(candles)
-        
-        print("Загружено тестовых свече: \(candles.count), SMA: \(smaValue ?? 0)")
     }
 }
 
