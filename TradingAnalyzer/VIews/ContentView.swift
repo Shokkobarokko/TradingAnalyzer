@@ -1,10 +1,3 @@
-//
-//  ContentView.swift
-//  TradingAnalyzer
-//
-//  Created by Аветис Парсаданян on 4/6/26.
-//
-
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -33,10 +26,32 @@ struct ContentView: View {
             .padding(.horizontal)
             
             //MARK: - Таблица свечей
-            //TODO: - Будет реализована позже
-            Text("Таблица свечей")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.gray.opacity(0.1))
+            Table(candles) {
+                TableColumn("Date") {
+                    candle in Text(candle.date.formatted(date: .abbreviated, time: .omitted))
+                }.width(min: 100, ideal: 120)
+                
+                TableColumn("Open") { candle in
+                    Text(candle.open, format: .number.precision(.fractionLength(2)))
+                }.width(min: 80, ideal: 100)
+                
+                TableColumn("High") { candle in
+                    Text(candle.high, format: .number.precision(.fractionLength(2)))
+                }.width(min: 80, ideal: 100)
+                
+                TableColumn("Low") { candle in
+                    Text(candle.low, format: .number.precision(.fractionLength(2)))
+                }.width(min: 80, ideal: 100)
+                
+                TableColumn("Close") { candle in
+                    Text(candle.close, format: .number.precision(.fractionLength(2)))
+                }.width(min: 80, ideal: 100)
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            
+//            //TODO: - Будет реализована позже
+//            Text("Таблица свечей")
+//                .frame(maxWidth: .infinity, maxHeight: .infinity)
+//                .background(Color.gray.opacity(0.1))
             //MARK: - Отображение SMA
             if let sma = smaValue {
                 Text("SMA(14) Последней свечи: \(sma.formatted(.number.precision(.fractionLength(2))))").font(.headline)
